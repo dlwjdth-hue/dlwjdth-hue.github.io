@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="247PICTURES" />
   <meta property="og:title" content="247PICTURES | 영상 프로덕션 · 촬영감독 이정소" />
-  <meta property="og:description" content="24시간 7일 내내 촬영한다 — 언제나 항상 재밌는 촬영을 하자. SINCE 2023 · 촬영 전반 · 인천 남동구 거점 (전국 출장 가능)." />
+  <meta property="og:description" content="24시간 7일 내내 촬영한다 — 언제나 항상 재밌는 촬영을 하자. SINCE 2013 · 촬영 전반 · 인천 남동구 거점 (전국 출장 가능)." />
   <meta property="og:url" content="https://dlwjdth-hue.github.io/" />
   <meta property="og:image" content="https://i.ytimg.com/vi/P3C4kYaXRE8/maxresdefault.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -199,12 +199,15 @@
     }
 
     /* Featured */
-    .featured { border: 1px solid var(--line-2); background: var(--surface); box-shadow: 0 30px 90px rgba(255, 74, 61, 0.08); }
+    .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .featured-grid .featured:first-child { grid-column: 1 / -1; }
+    .featured { display: flex; flex-direction: column; border: 1px solid var(--line-2); background: var(--surface); box-shadow: 0 30px 90px rgba(255, 74, 61, 0.08); }
     .featured-player { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
     .featured-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .featured-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 18px 22px 20px; }
+    .featured-meta { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 22px 20px; }
     .featured-title { font-size: clamp(1.05rem, 1.9vw, 1.3rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
-    .featured-meta .work-meta { justify-content: flex-start; gap: 10px; margin-bottom: 6px; }
+    .featured-meta .work-meta { justify-content: flex-start; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .featured-meta .work-views { color: var(--accent); font-weight: 600; }
 
     /* Services */
     .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -327,6 +330,8 @@
     /* Responsive */
     @media (max-width: 980px) {
       .works-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-grid .featured:first-child { grid-column: auto; }
       .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
       .process-card + .process-card::before { display: none; }
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -369,11 +374,11 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <p class="hero-eyebrow"><span class="rec"><i aria-hidden="true"></i>REC</span><span>24/7 Video Production</span><span>·</span><span>Since 2023</span></p>
+        <p class="hero-eyebrow"><span class="rec"><i aria-hidden="true"></i>REC</span><span>24/7 Video Production</span><span>·</span><span>Since 2013</span></p>
         <h1>24시간 7일 내내 촬영한다,<br /><span class="hl">언제나 항상 재밌는</span> 촬영을 하자.</h1>
         <p class="hero-desc">
           247PICTURES는 촬영감독 이정소가 운영하는 영상 프로덕션입니다.
-          2023년부터 예능·유튜브 콘텐츠, 인터뷰·기업 홍보, 공연·행사 스케치, 메이킹·쇼츠까지 촬영 전반에 걸쳐 작업해 왔습니다.
+          2013년부터 예능·유튜브 콘텐츠, 인터뷰·기업 홍보, 공연·행사 스케치, 메이킹·쇼츠까지 촬영 전반에 걸쳐 작업해 왔습니다.
           인천 남동구를 거점으로 전국 출장이 가능합니다.
         </p>
         <div class="hashtags" aria-label="핵심 분야"><span>#예능</span><span>#공연</span><span>#행사스케치</span><span>#인터뷰</span><span>#메이킹</span><span>#쇼츠</span><span>#촬영전반</span></div>
@@ -385,8 +390,8 @@
         <p class="hero-quick"><strong>빠른 견적 · 섭외 문의</strong> <a href="tel:01068684824">010-6868-4824</a><span>·</span><a href="mailto:dlwjdth@naver.com">dlwjdth@naver.com</a></p>
         <div class="hero-stats">
           <div>
-            <div class="stat-num">SINCE 2023</div>
-            <div class="stat-label">2023년부터 촬영 전반 작업</div>
+            <div class="stat-num">SINCE 2013</div>
+            <div class="stat-label">2013년부터 촬영 전반 작업</div>
           </div>
           <div>
             <div class="stat-num">촬영 전반</div>
@@ -438,20 +443,46 @@
             <p class="section-label">Featured Work · 대표 영상</p>
             <h2 class="section-title">대표 작업</h2>
           </div>
-          <p class="section-sub">현대트랜시스의 체코·슬로박 법인을 다룬 기업 영상입니다. 바로 재생해 보세요.</p>
+          <p class="section-sub">최근 1년 동안 조회수 가장 높은 대표 영상 3편입니다. 바로 재생해 보세요.</p>
         </div>
-        <figure class="featured">
-          <div class="featured-player">
-            <iframe src="https://www.youtube.com/embed/P3C4kYaXRE8" title="유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <figcaption class="featured-meta">
-            <div>
-              <p class="work-meta"><span>현대트랜시스</span><span>기업 홍보</span></p>
-              <h3 class="featured-title">유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인</h3>
+        <div class="featured-grid">
+          <figure class="featured">
+            <div class="featured-player">
+              <iframe src="https://www.youtube.com/embed/P3C4kYaXRE8" title="유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <a class="btn btn-outline btn-sm" href="https://youtu.be/P3C4kYaXRE8" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
-          </figcaption>
-        </figure>
+            <figcaption class="featured-meta">
+              <div>
+                <p class="work-meta"><span>현대트랜시스</span><span>기업 홍보</span><span class="work-views">조회수 260,792회</span><span>2026.01.05</span></p>
+                <h3 class="featured-title">유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인</h3>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://youtu.be/P3C4kYaXRE8" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="featured">
+            <div class="featured-player">
+              <iframe src="https://www.youtube.com/embed/Bm1eyfnJtD8" title="주혜린 | Hyelyn Joo | 미친건가 | TUNE UP MEETS FRESH FINDS VOL.3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption class="featured-meta">
+              <div>
+                <p class="work-meta"><span>아지트라이브 AZIT LIVE</span><span>공연</span><span class="work-views">조회수 259,983회</span><span>2026.09.22</span></p>
+                <h3 class="featured-title">주혜린 | Hyelyn Joo | 미친건가 | TUNE UP MEETS FRESH FINDS VOL.3</h3>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://youtu.be/Bm1eyfnJtD8" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="featured">
+            <div class="featured-player">
+              <iframe src="https://www.youtube.com/embed/cZG8Ja6jNek" title="원효 대사 열반지 경주 골굴사에서 선무도 배우기 (feat. 기안장 출연 현웅법사)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption class="featured-meta">
+              <div>
+                <p class="work-meta"><span>절에 간 성경</span><span>예능</span><span class="work-views">조회수 248,886회</span><span>2026.10.22</span></p>
+                <h3 class="featured-title">원효 대사 열반지 경주 골굴사에서 선무도 배우기 (feat. 기안장 출연 현웅법사)</h3>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://youtu.be/cZG8Ja6jNek" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -469,7 +500,7 @@
           <div class="info-list">
             <div class="info-row"><span class="label">이름</span><span class="value">이정소 (촬영감독)</span></div>
             <div class="info-row"><span class="label">브랜드</span><span class="value">247PICTURES</span></div>
-            <div class="info-row"><span class="label">경력</span><span class="value">SINCE 2023 · 촬영 전반</span></div>
+            <div class="info-row"><span class="label">경력</span><span class="value">SINCE 2013 · 촬영 전반</span></div>
             <div class="info-row"><span class="label">거점</span><span class="value">인천광역시 남동구 · 전국 출장 가능</span></div>
             <div class="info-row"><span class="label">주요 분야</span><span class="value">예능 · 공연 · 행사 스케치 · 인터뷰 · 메이킹 · 쇼츠</span></div>
           </div>
@@ -572,7 +603,7 @@
           <p class="section-sub">카테고리별 작업물입니다. 카드를 누르면 유튜브에서 바로 보실 수 있습니다.</p>
         </div>
         <div class="filters" role="tablist" aria-label="포트폴리오 카테고리">
-        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="count">43</span></button>
+        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="count">44</span></button>
         <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="enter">예능 <span class="count">11</span></button>
         <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="show">공연 <span class="count">7</span></button>
         <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="sketch">스케치 <span class="count">10</span></button>
@@ -665,7 +696,7 @@
   </dialog>
 
   <script>
-    const PORTFOLIO = [{"key": "enter", "name": "예능", "items": [{"id": "cZG8Ja6jNek", "title": "원효 대사 열반지 경주 골굴사에서 선무도 배우기 (feat. 기안장 출연 현웅법사)", "author": "절에 간 성경"}, {"id": "FlkY0afbfUk", "title": "꿈을 향한 우리의 응원이 모이고 모인 2026 우리 모모콘 현장💙| 우리금융그룹", "author": "우리금융그룹"}, {"id": "bdwYKSemhsg", "title": "찰스엔터 X 조잽미, 봄 제대로 타는 혜화 대학로 소개팅🌸 [연애기회비용 EP.2]", "author": "iM금융그룹 공식유튜브 iM타운"}, {"id": "TizSjS1-lNs", "title": "블록에 X천만원 쓰는 100만 골드버튼 유튜버 꾸삐에 극대노한 우일이형ㅋㅋㅋㅋㅋㅋ [iM소금파더 제 1장]", "author": "iM금융그룹 공식유튜브 iM타운"}, {"id": "QGPy5cCQQ8s", "title": "[\"Pokémon GO\" 크루대전] 포켓몬 GO 최강자들의 맥스배틀✨", "author": "Pokémon GO Korea"}, {"id": "6lDjiTxU6cU", "title": "내 마음에 홈런 친 연상남의 등장?! 콰삭한 야구장 소개팅 | bhc-그널 EP.1", "author": "bhc치킨"}, {"id": "MEE_wEQvebQ", "title": "“가족이 보고 있다” 현장에서 일하는 당신, 오늘도 무사히", "author": "DL 디엘"}, {"id": "NM-ZcCoMxgc", "title": "맛초킹 10주년 엄~~청 축하하는 날 ※고막주의 | 초킹한 파티", "author": "bhc치킨"}, {"id": "DokY0j4E8Fs", "title": "나의 쓰레기 아저씨 김석훈, 쓰레기 줍다 대기업 ESG까지 접수한 썰 푼다,, 현대엔지니어링 줍깅 캠페인ㅣ현엔클라쓰 8화", "author": "HEC TV [현대엔지니어링]"}, {"id": "PTziymv1YA0", "title": "예재형, 최하슬과 함께하는 차량 시승기, EV9으로 첫 운행 시작합니다 | 승차감 어때 EP.1", "author": "현대트랜시스"}, {"id": "442jC5Y6glU", "title": "의정부의 대변신?! 활발한 교통, 도시 개발로 폭.풍.성.장 할 의정부! [손품발품 임장기3 EP.5]", "author": "오케롯캐"}]}, {"key": "show", "name": "공연", "items": [{"id": "MIMOJseu0R8", "title": "[2026 더샵 집콘서트] 테이, 첫사랑을 끝까지 이어온 사연을 부르다 | 테이 - 끝사랑 LIVE", "author": "더샵TV"}, {"id": "wXq2o-RCtmQ", "title": "피아노 명곡 LIVE 플레이리스트 | Worldclass🎹 작곡가이자 피아니스트 유키 구라모토의 Meditation, Lake Louise를 지금 더샵에서 | 더샵X유키 구라모토", "author": "더샵TV"}, {"id": "4uGFdAGVpyI", "title": "추억의 도깨비 소환🔥 영원히 회자할 레전드 K-드라마, 김은숙 작가의 도깨비 OST 'Stay With Me' 펀치 라이브를 더샵에서🎶 | 더샵 집콘서트 | 라이브클립 2️⃣", "author": "더샵TV"}, {"id": "-AEU8zVvdx8", "title": "[playlist] 경서(KyoungSeo) 노래모음ㅣ나의 X에게, 널 이해했다면 우린 달라졌을까, 첫 키스에 내 심장은 120bpm, 밤하늘의 별을(2020), 고백연습", "author": "HEC TV [현대엔지니어링]"}, {"id": "2rUP5qCjp7c", "title": "[playlist] 노을(Noel) 노래모음ㅣ너는 어땠을까, 함께(응답하라 1988 ost), 늦은 밤 너의 집 앞 골목길에서, 청혼, 인연", "author": "HEC TV [현대엔지니어링]"}, {"id": "Bm1eyfnJtD8", "title": "주혜린 | Hyelyn Joo | 미친건가 | TUNE UP MEETS FRESH FINDS VOL.3", "author": "아지트라이브 AZIT LIVE"}, {"id": "0tps8S5pOR0", "title": "공원 | gongwon | 곰팡이 | TUNE UP MEETS FRESH FINDS VOL.2", "author": "아지트라이브 AZIT LIVE"}]}, {"key": "sketch", "name": "스케치", "items": [{"id": "FlkY0afbfUk", "title": "꿈을 향한 우리의 응원이 모이고 모인 2026 우리 모모콘 현장💙| 우리금융그룹", "author": "우리금융그룹"}, {"id": "-m7i84feJQU", "title": "(ENG) 2026 Quiz on Korea Seoul tour [4K] | KBS WORLD TV #quizonkorea #qok #퀴즈온코리아 #서울투어 #seoultour", "author": "KBS WORLD TV"}, {"id": "Mn2yvtDOUaU", "title": "대전 월드컵경기장을 물들인 영웅✨🎤", "author": "하나TV [하나은행]"}, {"id": "UW0d_2cErxs", "title": "성 빼! (안)유진이 시축하고 온 날⚽", "author": "하나TV [하나은행]"}, {"id": "DVv3mKmH6Qk", "title": "[L7 HONGDAE by LOTTE]  시원한 에너지 가득한, 여름밤의 풀파티", "author": "LOTTE HOTELS & RESORTS"}, {"id": "gc9a7BzS_7o", "title": "홍성 글바페에선 고기를 이렇게 굽는다고?! [2025 홍성 글로벌바비큐페스티벌 프리뷰 현장]", "author": "홍성군청"}, {"id": "hVGDlLQzX0w", "title": "천하장사 강호동이 축구장에 떴다?⚽ 시축 데뷔전 대공개", "author": "하나TV [하나은행]"}, {"id": "-457XmqRejc", "title": "울산현대축구단 2년 연속 우승!🏆 GRC에서 함께 즐기는 승리의 팬미팅💙", "author": "HD현대"}, {"id": "jz2yhKDhX1o", "title": "KPGA X JGTO 공동주관ㅣ2024 하나은행 인비테이셔널 뜨거웠던 그 현장 속으로!✨ #현장스케치⛳", "author": "하나TV [하나금융그룹]"}, {"id": "fh5D2GjLWCM", "title": "제9회 꿈이 자라는 방 북콘서트 현장 📖 | 도너스캐치", "author": "CJ DONORSCAMP"}]}, {"key": "talk", "name": "인터뷰/토크", "items": [{"id": "gMx6uQDgppI", "title": "자연재해, 기후변화의 뉴노멀, 기업은 어떻게 준비 해야 하는가｜삼성화재 리스크인사이트 EP.1", "author": "삼성화재"}, {"id": "ACi6wKHCOUs", "title": "《혼모노》 성해나 작가 + 레드벨벳·NCT 작사가 김수지🎤 | 최애와 부킹_2025 문학주간", "author": "밀리의서재"}, {"id": "vLC_rOGvap0", "title": "《알사탕》 백희나 작가(극I) vs 엔조이커플 임라라(파워E)✨ 정반대 성격이 만든 케미 | 최애와 부킹_2025 문학주간", "author": "밀리의서재"}, {"id": "kLmK9w1Yurs", "title": "《대도시의 사랑법》 얼마나 벌었길래? 박상영 작가, 월드컵 경기장 2개 채운 썰 | 최애와부킹_2025 문학주간", "author": "밀리의서재"}, {"id": "w7eDtKJaaxw", "title": "연구원들이 직접 말하는 The Kia EV4 개발 스토리 | TMI 토크", "author": "현대자동차그룹(HYUNDAI)"}, {"id": "oLDgb0I9bDc", "title": "현대엔지니어링 글로벌 봉사단 출동! 베트남에 기후변화 대응 교육센터를 짓고 왔다고? 새희망학교 13호ㅣ현엔클라쓰 16화", "author": "HEC TV [현대엔지니어링]"}, {"id": "hwJy6Lg3h2c", "title": "CJ대한통운 l 스타벅스 ✕ CJ대한통운 파트너십 스토리", "author": "CJ대한통운 CJ Logistics"}, {"id": "ghaWfUbuY3U", "title": "✉ 띵동 - X가 보낸 이별 택배가 도착했습니다 | 티키타카 Ep.5", "author": "모비템-MOBITEM"}, {"id": "t_jhw9TOF_c", "title": "[안전로드 퀴즈쇼] 안전부장님도 긴장하는 안전퀴즈🦺 틀리면 내일 연차 ㅋㅋ | 현대모비스 마북연구소 EP.1-1", "author": "현대모비스 안전모드 SAFETY MODE"}, {"id": "N1hV1wXxWOs", "title": "[투자전문가들의 선택] 드디어 국내상장! 3X 레버리지 미국채 ETN 출시!", "author": "메리츠증권(meritz On)"}]}, {"key": "shorts", "name": "쇼츠", "items": [{"id": "lfjbY25MEFw", "title": "대전하나시티즌 홈경기에 영웅님이 떴다?!✨", "author": "하나TV [하나은행]"}, {"id": "xiOVD-9Cn2g", "title": "250503 대전하나시티즌 안유진 시축 직캠 FANCAM @하나은행(HANABANK)", "author": "하나TV [하나은행]"}, {"id": "aWCRYhLRrQE", "title": "일요일에도 문 여는 은행 방문기🏃‍♀️🏃‍♂️ 하나은행 일요영업점 천안역지점! Sunday Banking", "author": "하나TV [하나은행]"}, {"id": "PHpCw2tX_l4", "title": "🎥한성클럽 비하인드 EP.1 테니스ㅣ 경희대학교 ‘러비스’ 편", "author": "한성자동차"}, {"id": "wElOWsAJ850", "title": "[한성Car탈로그] EQA 250 AMG Line", "author": "한성자동차"}]}, {"key": "making", "name": "메이킹", "items": [{"id": "FlkY0afbfUk", "title": "꿈을 향한 우리의 응원이 모이고 모인 2026 우리 모모콘 현장💙| 우리금융그룹", "author": "우리금융그룹"}]}, {"key": "choir", "name": "합창단 공연", "items": [{"id": "76WHf7IFxvI", "title": "안산시립합창단 특별기획공연 '안아콘다'(안산시립합창단 아카펠라 콘서트 다!)", "author": "ANSAN CITY CHOIR (Jaein Hwang_manager)"}]}];
+    const PORTFOLIO = [{"key": "enter", "name": "예능", "items": [{"id": "cZG8Ja6jNek", "title": "원효 대사 열반지 경주 골굴사에서 선무도 배우기 (feat. 기안장 출연 현웅법사)", "author": "절에 간 성경"}, {"id": "FlkY0afbfUk", "title": "꿈을 향한 우리의 응원이 모이고 모인 2026 우리 모모콘 현장💙| 우리금융그룹", "author": "우리금융그룹"}, {"id": "bdwYKSemhsg", "title": "찰스엔터 X 조잽미, 봄 제대로 타는 혜화 대학로 소개팅🌸 [연애기회비용 EP.2]", "author": "iM금융그룹 공식유튜브 iM타운"}, {"id": "TizSjS1-lNs", "title": "블록에 X천만원 쓰는 100만 골드버튼 유튜버 꾸삐에 극대노한 우일이형ㅋㅋㅋㅋㅋㅋ [iM소금파더 제 1장]", "author": "iM금융그룹 공식유튜브 iM타운"}, {"id": "QGPy5cCQQ8s", "title": "[\"Pokémon GO\" 크루대전] 포켓몬 GO 최강자들의 맥스배틀✨", "author": "Pokémon GO Korea"}, {"id": "6lDjiTxU6cU", "title": "내 마음에 홈런 친 연상남의 등장?! 콰삭한 야구장 소개팅 | bhc-그널 EP.1", "author": "bhc치킨"}, {"id": "MEE_wEQvebQ", "title": "“가족이 보고 있다” 현장에서 일하는 당신, 오늘도 무사히", "author": "DL 디엘"}, {"id": "NM-ZcCoMxgc", "title": "맛초킹 10주년 엄~~청 축하하는 날 ※고막주의 | 초킹한 파티", "author": "bhc치킨"}, {"id": "DokY0j4E8Fs", "title": "나의 쓰레기 아저씨 김석훈, 쓰레기 줍다 대기업 ESG까지 접수한 썰 푼다,, 현대엔지니어링 줍깅 캠페인ㅣ현엔클라쓰 8화", "author": "HEC TV [현대엔지니어링]"}, {"id": "PTziymv1YA0", "title": "예재형, 최하슬과 함께하는 차량 시승기, EV9으로 첫 운행 시작합니다 | 승차감 어때 EP.1", "author": "현대트랜시스"}, {"id": "442jC5Y6glU", "title": "의정부의 대변신?! 활발한 교통, 도시 개발로 폭.풍.성.장 할 의정부! [손품발품 임장기3 EP.5]", "author": "오케롯캐"}]}, {"key": "show", "name": "공연", "items": [{"id": "MIMOJseu0R8", "title": "[2026 더샵 집콘서트] 테이, 첫사랑을 끝까지 이어온 사연을 부르다 | 테이 - 끝사랑 LIVE", "author": "더샵TV"}, {"id": "wXq2o-RCtmQ", "title": "피아노 명곡 LIVE 플레이리스트 | Worldclass🎹 작곡가이자 피아니스트 유키 구라모토의 Meditation, Lake Louise를 지금 더샵에서 | 더샵X유키 구라모토", "author": "더샵TV"}, {"id": "4uGFdAGVpyI", "title": "추억의 도깨비 소환🔥 영원히 회자할 레전드 K-드라마, 김은숙 작가의 도깨비 OST 'Stay With Me' 펀치 라이브를 더샵에서🎶 | 더샵 집콘서트 | 라이브클립 2️⃣", "author": "더샵TV"}, {"id": "-AEU8zVvdx8", "title": "[playlist] 경서(KyoungSeo) 노래모음ㅣ나의 X에게, 널 이해했다면 우린 달라졌을까, 첫 키스에 내 심장은 120bpm, 밤하늘의 별을(2020), 고백연습", "author": "HEC TV [현대엔지니어링]"}, {"id": "2rUP5qCjp7c", "title": "[playlist] 노을(Noel) 노래모음ㅣ너는 어땠을까, 함께(응답하라 1988 ost), 늦은 밤 너의 집 앞 골목길에서, 청혼, 인연", "author": "HEC TV [현대엔지니어링]"}, {"id": "Bm1eyfnJtD8", "title": "주혜린 | Hyelyn Joo | 미친건가 | TUNE UP MEETS FRESH FINDS VOL.3", "author": "아지트라이브 AZIT LIVE"}, {"id": "0tps8S5pOR0", "title": "공원 | gongwon | 곰팡이 | TUNE UP MEETS FRESH FINDS VOL.2", "author": "아지트라이브 AZIT LIVE"}]}, {"key": "sketch", "name": "스케치", "items": [{"id": "FlkY0afbfUk", "title": "꿈을 향한 우리의 응원이 모이고 모인 2026 우리 모모콘 현장💙| 우리금융그룹", "author": "우리금융그룹"}, {"id": "-m7i84feJQU", "title": "(ENG) 2026 Quiz on Korea Seoul tour [4K] | KBS WORLD TV #quizonkorea #qok #퀴즈온코리아 #서울투어 #seoultour", "author": "KBS WORLD TV"}, {"id": "Mn2yvtDOUaU", "title": "대전 월드컵경기장을 물들인 영웅✨🎤", "author": "하나TV [하나은행]"}, {"id": "UW0d_2cErxs", "title": "성 빼! (안)유진이 시축하고 온 날⚽", "author": "하나TV [하나은행]"}, {"id": "DVv3mKmH6Qk", "title": "[L7 HONGDAE by LOTTE]  시원한 에너지 가득한, 여름밤의 풀파티", "author": "LOTTE HOTELS & RESORTS"}, {"id": "gc9a7BzS_7o", "title": "홍성 글바페에선 고기를 이렇게 굽는다고?! [2025 홍성 글로벌바비큐페스티벌 프리뷰 현장]", "author": "홍성군청"}, {"id": "hVGDlLQzX0w", "title": "천하장사 강호동이 축구장에 떴다?⚽ 시축 데뷔전 대공개", "author": "하나TV [하나은행]"}, {"id": "-457XmqRejc", "title": "울산현대축구단 2년 연속 우승!🏆 GRC에서 함께 즐기는 승리의 팬미팅💙", "author": "HD현대"}, {"id": "jz2yhKDhX1o", "title": "KPGA X JGTO 공동주관ㅣ2024 하나은행 인비테이셔널 뜨거웠던 그 현장 속으로!✨ #현장스케치⛳", "author": "하나TV [하나금융그룹]"}, {"id": "fh5D2GjLWCM", "title": "제9회 꿈이 자라는 방 북콘서트 현장 📖 | 도너스캐치", "author": "CJ DONORSCAMP"}]}, {"key": "talk", "name": "인터뷰/토크", "items": [{"id": "gMx6uQDgppI", "title": "자연재해, 기후변화의 뉴노멀, 기업은 어떻게 준비 해야 하는가｜삼성화재 리스크인사이트 EP.1", "author": "삼성화재"}, {"id": "ACi6wKHCOUs", "title": "《혼모노》 성해나 작가 + 레드벨벳·NCT 작사가 김수지🎤 | 최애와 부킹_2025 문학주간", "author": "밀리의서재"}, {"id": "vLC_rOGvap0", "title": "《알사탕》 백희나 작가(극I) vs 엔조이커플 임라라(파워E)✨ 정반대 성격이 만든 케미 | 최애와 부킹_2025 문학주간", "author": "밀리의서재"}, {"id": "kLmK9w1Yurs", "title": "《대도시의 사랑법》 얼마나 벌었길래? 박상영 작가, 월드컵 경기장 2개 채운 썰 | 최애와부킹_2025 문학주간", "author": "밀리의서재"}, {"id": "w7eDtKJaaxw", "title": "연구원들이 직접 말하는 The Kia EV4 개발 스토리 | TMI 토크", "author": "현대자동차그룹(HYUNDAI)"}, {"id": "oLDgb0I9bDc", "title": "현대엔지니어링 글로벌 봉사단 출동! 베트남에 기후변화 대응 교육센터를 짓고 왔다고? 새희망학교 13호ㅣ현엔클라쓰 16화", "author": "HEC TV [현대엔지니어링]"}, {"id": "hwJy6Lg3h2c", "title": "CJ대한통운 l 스타벅스 ✕ CJ대한통운 파트너십 스토리", "author": "CJ대한통운 CJ Logistics"}, {"id": "ghaWfUbuY3U", "title": "✉ 띵동 - X가 보낸 이별 택배가 도착했습니다 | 티키타카 Ep.5", "author": "모비템-MOBITEM"}, {"id": "t_jhw9TOF_c", "title": "[안전로드 퀴즈쇼] 안전부장님도 긴장하는 안전퀴즈🦺 틀리면 내일 연차 ㅋㅋ | 현대모비스 마북연구소 EP.1-1", "author": "현대모비스 안전모드 SAFETY MODE"}, {"id": "N1hV1wXxWOs", "title": "[투자전문가들의 선택] 드디어 국내상장! 3X 레버리지 미국채 ETN 출시!", "author": "메리츠증권(meritz On)"}]}, {"key": "shorts", "name": "쇼츠", "items": [{"id": "lfjbY25MEFw", "title": "대전하나시티즌 홈경기에 영웅님이 떴다?!✨", "author": "하나TV [하나은행]"}, {"id": "xiOVD-9Cn2g", "title": "250503 대전하나시티즌 안유진 시축 직캠 FANCAM @하나은행(HANABANK)", "author": "하나TV [하나은행]"}, {"id": "aWCRYhLRrQE", "title": "일요일에도 문 여는 은행 방문기🏃‍♀️🏃‍♂️ 하나은행 일요영업점 천안역지점! Sunday Banking", "author": "하나TV [하나은행]"}, {"id": "PHpCw2tX_l4", "title": "🎥한성클럽 비하인드 EP.1 테니스ㅣ 경희대학교 ‘러비스’ 편", "author": "한성자동차"}, {"id": "wElOWsAJ850", "title": "[한성Car탈로그] EQA 250 AMG Line", "author": "한성자동차"}]}, {"key": "making", "name": "메이킹", "items": [{"id": "ox3ZK5tFSGQ", "title": "[도깨비의세계 X 박지훈] 광고 촬영 메이킹 필름", "author": "도깨비의세계"}]}, {"key": "choir", "name": "합창단 공연", "items": [{"id": "76WHf7IFxvI", "title": "안산시립합창단 특별기획공연 '안아콘다'(안산시립합창단 아카펠라 콘서트 다!)", "author": "ANSAN CITY CHOIR (Jaein Hwang_manager)"}]}];
 
     function esc(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
