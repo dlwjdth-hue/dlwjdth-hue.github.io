@@ -169,16 +169,37 @@
       font-family: "Barlow Condensed", "Pretendard", sans-serif; font-size: 0.88rem;
       letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
     }
-    .clients-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .clients-grid span {
-      display: flex; align-items: center; justify-content: center; min-height: 58px;
-      padding: 10px 8px; background: var(--bg-2); font-size: 0.92rem; font-weight: 600;
-      color: var(--ink-2); text-align: center; letter-spacing: -0.01em;
+    .client-badges { display: flex; flex-wrap: wrap; gap: 9px; }
+    .client-badges span {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
+      border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface);
+      font-size: 0.9rem; font-weight: 600; color: var(--ink-2); letter-spacing: -0.01em;
     }
-    .clients-note { margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+    .client-badges span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.85; }
+    .clients-note { margin-top: 16px; font-size: 0.86rem; color: var(--muted); }
+
+    /* Strengths */
+    .strengths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .strength-card {
+      position: relative; padding: 28px 26px 30px; border: 1px solid var(--line);
+      background: var(--surface); display: flex; flex-direction: column; gap: 10px;
+    }
+    .strength-card::after { content: ""; position: absolute; left: 26px; bottom: 0; width: 34px; height: 2px; background: var(--accent); }
+    .strength-index { font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: 0.16em; color: var(--accent); line-height: 1; }
+    .strength-card h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.015em; margin-top: 4px; }
+    .strength-card p { font-size: 0.93rem; color: var(--ink-2); line-height: 1.68; }
+
+    .hero-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 20px; font-size: 0.9rem; color: var(--muted); }
+    .hero-quick strong { color: var(--ink); font-weight: 700; }
+    .hero-quick a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line-2); }
+    .hero-quick a:hover { border-color: var(--accent); color: #fff; }
+    .contact-chip {
+      display: inline-block; padding: 5px 12px; margin-bottom: 14px;
+      background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em;
+    }
 
     /* Featured */
-    .featured { border: 1px solid var(--line-2); background: var(--surface); }
+    .featured { border: 1px solid var(--line-2); background: var(--surface); box-shadow: 0 30px 90px rgba(255, 74, 61, 0.08); }
     .featured-player { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
     .featured-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .featured-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 18px 22px 20px; }
@@ -310,6 +331,7 @@
       .process-card + .process-card::before { display: none; }
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .info-grid, .contact-grid, .gear-layout { grid-template-columns: 1fr; gap: 36px; }
+      .strengths-grid { grid-template-columns: 1fr; }
       .gear-poster { max-width: 560px; }
     }
     @media (max-width: 640px) {
@@ -320,7 +342,6 @@
       .hero-stats { grid-template-columns: 1fr; gap: 18px; }
       .info-row, .contact-item { flex-direction: column; gap: 4px; }
       .info-row .value, .contact-item .value { text-align: left; }
-      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gear-row { grid-template-columns: 1fr; gap: 4px; }
       .featured-meta { padding: 16px 16px 18px; }
     }
@@ -361,6 +382,7 @@
           <a class="btn btn-outline" href="#contact">촬영 문의하기</a>
           <a class="btn btn-outline" href="https://www.notion.so/43f1dc8ad39b8196a1bbf506641e93e0" target="_blank" rel="noopener">노션 포트폴리오 ↗</a>
         </div>
+        <p class="hero-quick"><strong>빠른 견적 · 섭외 문의</strong> <a href="tel:01068684824">010-6868-4824</a><span>·</span><a href="mailto:dlwjdth@naver.com">dlwjdth@naver.com</a></p>
         <div class="hero-stats">
           <div>
             <div class="stat-num">SINCE 2023</div>
@@ -378,8 +400,63 @@
       </div>
     </section>
 
+    <!-- Strengths -->
+    <section id="strengths" class="block band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Why 247PICTURES</p>
+            <h2 class="section-title">247PICTURES의 강점</h2>
+          </div>
+          <p class="section-sub">믿고 맡길 수 있는 세 가지 — 협업 레퍼런스, 장비, 그리고 빠른 대응.</p>
+        </div>
+        <div class="strengths-grid">
+          <article class="strength-card">
+            <div class="strength-index">01</div>
+            <h3>대기업 다수 협업 검증</h3>
+            <p>HD현대, 현대엔지니어링, 선진, 하나은행, KT Wiz, SSG, 롯데건설, 더샵 등 대기업과의 영상 촬영 작업 경험.</p>
+          </article>
+          <article class="strength-card">
+            <div class="strength-index">02</div>
+            <h3>FX5 듀얼 바디 풀세팅</h3>
+            <p>Sony FX5 × 2, GM II 렌즈군 7종, DJI RS4 Pro, Nanlite Forza 720B 등 현장에 맞는 장비를 갖췄습니다.</p>
+          </article>
+          <article class="strength-card">
+            <div class="strength-index">03</div>
+            <h3>24·7 빠른 현장 대응</h3>
+            <p>전화·문자 한 통이면 일정 확인부터 견적까지 빠르게. 인천 남동구 거점, 전국 출장이 가능합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section id="featured" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Featured Work · 대표 영상</p>
+            <h2 class="section-title">대표 작업</h2>
+          </div>
+          <p class="section-sub">현대트랜시스의 체코·슬로박 법인을 다룬 기업 영상입니다. 바로 재생해 보세요.</p>
+        </div>
+        <figure class="featured">
+          <div class="featured-player">
+            <iframe src="https://www.youtube.com/embed/P3C4kYaXRE8" title="유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <figcaption class="featured-meta">
+            <div>
+              <p class="work-meta"><span>현대트랜시스</span><span>기업 홍보</span></p>
+              <h3 class="featured-title">유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인</h3>
+            </div>
+            <a class="btn btn-outline btn-sm" href="https://youtu.be/P3C4kYaXRE8" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Info -->
-    <section id="info" class="block">
+    <section id="info" class="block band">
       <div class="container">
         <div class="section-head">
           <div>
@@ -398,7 +475,7 @@
           </div>
           <div>
             <p class="info-block-title">주요 협업 클라이언트</p>
-            <div class="clients-grid">
+            <div class="client-badges">
             <span>HD현대</span>
             <span>현대엔지니어링</span>
             <span>선진</span>
@@ -412,31 +489,6 @@
             <p class="clients-note">등 다수 대기업 영상 촬영 작업 경험</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Featured -->
-    <section id="featured" class="block band">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-label">Featured Work</p>
-            <h2 class="section-title">대표 작업</h2>
-          </div>
-          <p class="section-sub">현대트랜시스의 체코·슬로박 법인을 다룬 기업 영상입니다.</p>
-        </div>
-        <figure class="featured">
-          <div class="featured-player">
-            <iframe src="https://www.youtube.com/embed/P3C4kYaXRE8" title="유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <figcaption class="featured-meta">
-            <div>
-              <p class="work-meta"><span>현대트랜시스</span><span>기업 홍보</span></p>
-              <h3 class="featured-title">유럽의 심장에서 전 세계로, 현대트랜시스 체코·슬로박 법인</h3>
-            </div>
-            <a class="btn btn-outline btn-sm" href="https://youtu.be/P3C4kYaXRE8" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -578,6 +630,7 @@
       <div class="container contact-grid">
         <div>
           <p class="section-label">✔️ Contact</p>
+          <span class="contact-chip">빠른 견적 · 섭외 문의</span>
           <h2 class="section-title">궁금하신 점은<br />문자나 전화 주시면<br />언제든지 가능합니다.</h2>
           <p class="contact-desc">247PICTURES 촬영감독 이정소입니다. 촬영 문의는 아래 번호나 이메일로 편하게 연락 주세요.</p>
           <div class="ext-links">
